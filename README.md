@@ -1,4 +1,4 @@
-# MockFlow
+# DummybackendGenerator
 
 Describe a small backend in English. Nugen drafts a structured blueprint, you review it, and MockFlow runs it as a persistent local API that a frontend, Postman or the built-in playground can call.
 
