@@ -90,9 +90,4 @@ Alignment uploads `nugen\training.jsonl`, 70 description/answer pairs built and 
 
 Evaluation makes 10 generation calls per model and writes to `evaluation\results\`. Totals are withheld if any case could not run. Add `--cases evaluation\cases-v2.json` for the second case set, or `--repair` to allow one extra call per rejected output. Results so far are in [STATUS.md](STATUS.md).
 
-## Limits
 
-- Single user on loopback, no authentication. Do not expose it.
-- Contract v1: up to 4 resources, all fields required, create/read/actions only. No update, delete, pagination or variable quantities.
-- Capacity moves one unit, on creation only.
-- With the 3B model available today, about 4 in 10 held-out descriptions produce a correct blueprint, and it does not ask for clarification when it should.
