@@ -1,0 +1,8 @@
+.env
+.venv/
+data/
+.nugen_state*.json
+evaluation/results/
+__pycache__/
+.pytest_cache/
+.pytest_tmp/

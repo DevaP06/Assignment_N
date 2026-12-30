@@ -1,0 +1,25 @@
+MockFlow version one: designing a local backend from a product description
+
+Purpose and boundary
+
+MockFlow describes a small simulated service for frontend development. An author gives the system a short domain description. The designer identifies which facts must be saved, which operations are meaningful and which actions are unavailable after a final decision. The result is a JSON document representing a finite data model. A separate local runtime interprets this document. It creates the records, assigns identifiers, checks foreign keys, applies transitions, and produces the final HTTP response. Model inference is used for designing a service. The runtime can continue to function if the model service is disconnected.
+
+Representing records
+
+At the top level use the number 1 for version, a readable display name in name, and an array called resources. Each element includes the plural name of a collection and a fields object. Each key of fields is an application field. Its value is exactly one supported type. A string carries ordinary text. An integer represents a whole number, for example a maximum number of available units. A boolean stores a true or false fact. A reference identifies one record belonging to another collection. Write the type of a reference as ref: followed by the actual target collection name. A field named venue_id referring to venues therefore uses ref:venues. Define the parent before its children. Every declared field is required. The runtime creates id, status and timestamps. Leave these automatic fields out of the designer output. Avoid arbitrary expressions, links and dynamic functions.
+
+Distinguishing a relationship from a capacity rule
+
+A reference means that a related parent must exist. It does not, on its own, mean that a number should be decremented. For example, a musician can belong to an orchestra without occupying a scarce ticket. Only add a capacity rule if a requirement states that creating a child consumes a unit. The child resource declares capacity. Its ref names the child's reference field, its counter names the parent's integer field, and release_on names the specific action that returns the unit. A member joining a group may be asked to take one opening immediately and return it when leaving. In that case the group owns the counter, while the membership owns the reference and release rule. Never place this rule on both resources. If a requested operation must consume several units or reserve only at a later stage, the current language cannot express the rule. Explain the limitation in a clarification response.
+
+Modeling a workflow
+
+Use workflow only for resources whose state is significant. It has initial, states, and transitions. Choose a single declared state for the initial value. States are uppercase labels. A transition has a lowercase action and uppercase from and to values. A route exists for each distinct action. Each pair of current state and action has only one destination. Consider an editorial draft with the stages DRAFT, REVIEW and PUBLISHED. The action submit moves DRAFT to REVIEW. The action publish moves REVIEW to PUBLISHED. Unless a direct publishing action was requested, do not invent a shortcut from DRAFT to PUBLISHED. If reject moves REVIEW back to DRAFT, that cycle is legitimate. A terminal state has no outgoing transition. A release of capacity must end at a terminal state, so repeating the release cannot inflate the counter. The application must handle repeated actions as invalid when no such transition exists.
+
+Interpreting ambiguity
+
+When given vague requirements, keep the design small. Ask one precise question if a missing decision changes the essential business behavior. For example, if a description asks for reservations with a resource limit but does not specify when an available unit is taken, ask at which operation the reservation should count. If a project needs a real notification, external payment processing, scheduled jobs or arbitrary formulas, state the unsupported part. The only valid alternative to a blueprint is an object containing a single clarification string. Never pretend that a real-world action has taken place. Avoid supplying code, markdown, commentary around JSON, multiple alternative outputs or realistic personal records.
+
+Quality checks before returning a blueprint
+
+Verify that every target exists, that a reference names a resource with exactly the right spelling, that a counter is an integer, and that all states can be reached from the initial state. Ensure every action in a capacity rule is present in the workflow. Verify that transitions with a shared action occur in different source states. Ensure that terminal states cannot be exited by the release action. Read the original description a final time, looking for invented fields, omitted relationships and incorrectly timed side effects. The service derives its own HTTP routes. Do not add a route list or change the output language.

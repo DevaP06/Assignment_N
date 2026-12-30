@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Library loans",
+  "resources": [
+    {"name": "books", "fields": {"title": "string", "copies": "integer"}},
+    {"name": "loans", "fields": {"book_id": "ref:books", "reader": "string"},
+      "workflow": {
+        "initial": "BORROWED",
+        "states": ["BORROWED", "RETURNED"],
+        "transitions": [{"action": "return", "from": "BORROWED", "to": "RETURNED"}]
+      },
+      "capacity": {"ref": "book_id", "counter": "copies", "release_on": "return"}
+    }
+  ]
+}
